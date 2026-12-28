@@ -59,6 +59,7 @@ export async function POST(request: Request) {
     p1_shirt: reg.p1Shirt,
     p2_name: reg.p2Name,
     p2_email: reg.p2Email,
+    p2_phone: reg.p2Phone,
     p2_shirt: reg.p2Shirt,
     day1_pairing: reg.pairing,
     donation_dollars: String(reg.donation),

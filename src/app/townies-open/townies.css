@@ -8,8 +8,9 @@
    restyle it. The EG side's Tailwind base styles sit in a cascade layer, so
    the plain rules here win over them without any help.
 
-   Layout: left-aligned bands of green, sunk green and bone, divided by
-   full-width 2px rules; one range-ball disc (the mascot) in the hero. */
+   Layout: a centred hero with one range-ball disc (the mascot), then
+   left-aligned bands of green, sunk green and bone, divided by full-width
+   2px rules. */
 
 .townies {
   color-scheme: light;
@@ -66,9 +67,6 @@
 .townies .tw-btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .townies .tw-btn-primary:hover { border-color: var(--on-accent); }
 
-/* Stamp and plate */
-.townies .tw-stamp { display: inline-block; font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1; letter-spacing: .04em; text-transform: uppercase; color: var(--stamp); background: var(--stamp-plate); border: 4px solid var(--stamp); border-radius: var(--radius-md); padding: 8px 14px 5px; transform: rotate(-5deg); }
-
 /* Bands */
 .townies .band { background: var(--surface); color: var(--ink); border-top: 2px solid var(--line-strong); padding: clamp(48px, 8vw, 96px) 0; }
 .townies .band-sunk { background: var(--surface-sunk); }
@@ -89,22 +87,21 @@
 .townies .site-header .tw-btn { height: 40px; padding: 0 var(--space-4); }
 
 /* Hero */
-.townies .hero { padding: clamp(32px, 5vw, 56px) 0 clamp(40px, 6vw, 72px); }
-.townies .hero .wrap { display: flex; flex-direction: column; gap: var(--space-4); }
-.townies .hero h1 { font-size: clamp(40px, 12.2vw, 144px); line-height: .92; }
-.townies .hero-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(32px, 6vw, 80px); align-items: center; margin-top: var(--space-5); }
-.townies .hero-copy { display: flex; flex-direction: column; gap: var(--space-5); }
+.townies .hero { padding: clamp(32px, 5vw, 56px) 0 clamp(48px, 7vw, 80px); }
+.townies .hero .wrap { display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--space-4); }
+.townies .hero h1 { font-size: clamp(38px, 11vw, 132px); line-height: .92; }
+.townies .hero .tw-event { margin-top: var(--space-4); text-align: left; }
+.townies .hero .actions { justify-content: center; margin-top: var(--space-3); }
 .townies .tw-event { display: flex; align-items: stretch; gap: var(--space-5); }
 .townies .tw-event-date { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); min-width: 132px; padding: var(--space-4); background: var(--accent); color: var(--on-accent); border-radius: var(--radius-md); }
 .townies .tw-event-date .tw-display { font-size: 64px; }
 .townies .tw-event-body { display: flex; flex-direction: column; justify-content: center; gap: var(--space-2); }
-.townies .disc { position: relative; width: clamp(220px, 28vw, 340px); aspect-ratio: 1; border-radius: var(--radius-pill); background: var(--range-ball); }
+.townies .disc { position: relative; width: clamp(128px, 17vw, 192px); aspect-ratio: 1; border-radius: var(--radius-pill); background: var(--range-ball); margin-bottom: var(--space-3); }
 /* The mascot art is a tall image with the drawing in its middle 40%, so it is
    set wider than the disc and clipped to it. The ink filter is defined in the
    layout. */
 .townies .disc-art { position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius-pill); }
 .townies .disc-art img { position: absolute; left: 50%; top: 50%; width: 165%; max-width: none; height: auto; transform: translate(-50%, -50%); filter: url(#townies-ink); }
-.townies .disc .tw-stamp { position: absolute; top: 4%; right: -6%; transform: rotate(5deg); }
 
 /* Strip under the hero */
 .townies .strip { background: var(--surface); color: var(--ink); padding: var(--space-4) 0; }
@@ -180,15 +177,14 @@
 
 @media (max-width: 860px) {
   .townies .site-header nav a.tw-label { display: none; }
-  .townies .split, .townies .hero-row, .townies .days, .townies .card-grid { grid-template-columns: minmax(0, 1fr); }
+  .townies .split, .townies .days, .townies .card-grid { grid-template-columns: minmax(0, 1fr); }
   .townies .sticky-card { position: static; }
-  .townies .disc { order: -1; width: clamp(180px, 50vw, 260px); }
-  .townies .disc .tw-stamp { font-size: 24px; border-width: 3px; padding: 6px 12px 4px; }
   .townies .site-header .logo img { height: 28px; }
 }
 @media (max-width: 520px) {
   .townies .field-row { grid-template-columns: minmax(0, 1fr); }
   .townies .tw-event { flex-direction: column; align-items: flex-start; }
+  .townies .hero .tw-event { align-items: center; text-align: center; }
   .townies .tw-event-date { flex-direction: row; align-items: baseline; gap: var(--space-3); min-width: 0; }
   .townies .tw-event-date .tw-display { font-size: 44px; }
   .townies .facts > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }

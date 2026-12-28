@@ -38,45 +38,36 @@ export default function TowniesOpenPage() {
       <main id="top">
         <section className="hero">
           <div className="wrap">
+            <div className="disc">
+              <div className="disc-art">
+                <Image
+                  src="/images/townies/golf-ball-mascot.png"
+                  alt="The Townies mascot, a walking golf ball with a club over his shoulder"
+                  width={1080}
+                  height={1350}
+                  sizes="384px"
+                  priority
+                />
+              </div>
+            </div>
             <p className="tw-label">The official golf tournament of unofficial golf</p>
             <h1 className="tw-wordmark">
               Townies Open<sup>{TOWNIES_EDITION}</sup>
             </h1>
-            <div className="hero-row">
-              <div className="hero-copy">
-                <div className="tw-event">
-                  <div className="tw-event-date">
-                    <span className="tw-label">April</span>
-                    <span className="tw-display">17–18</span>
-                    <span className="tw-label">2027</span>
-                  </div>
-                  <div className="tw-event-body">
-                    <p className="tw-label-lg">{TOWNIES_COURSE}</p>
-                    <p className="tw-label">Nashville, Tenn</p>
-                    <p className="tw-muted">
-                      Two days, two rounds, one Golden Mailbox. Proceeds benefit
-                      Elizabeth&apos;s Gift.
-                    </p>
-                  </div>
-                </div>
-                <div className="actions">
-                  <a className="tw-btn tw-btn-primary" href="#register">Register Now</a>
-                  <a className="tw-btn" href="#sponsor">Sponsor the Open</a>
-                </div>
+            <div className="tw-event">
+              <div className="tw-event-date">
+                <span className="tw-label">April</span>
+                <span className="tw-display">17–18</span>
+                <span className="tw-label">2027</span>
               </div>
-              <div className="disc">
-                <div className="disc-art">
-                  <Image
-                    src="/images/townies/golf-ball-mascot.png"
-                    alt="The Townies mascot, a walking golf ball with a club over his shoulder"
-                    width={1080}
-                    height={1350}
-                    sizes="(max-width: 860px) 480px, 640px"
-                    priority
-                  />
-                </div>
-                <span className="tw-stamp">Now open</span>
+              <div className="tw-event-body">
+                <p className="tw-label-lg">{TOWNIES_COURSE}</p>
+                <p className="tw-label">Nashville, Tenn</p>
               </div>
+            </div>
+            <div className="actions">
+              <a className="tw-btn tw-btn-primary" href="#register">Register Now</a>
+              <a className="tw-btn" href="#sponsor">Sponsor the Open</a>
             </div>
           </div>
         </section>
@@ -108,7 +99,10 @@ export default function TowniesOpenPage() {
               <dl className="facts">
                 <div>
                   <dt className="tw-label">Format</dt>
-                  <dd>36 Hole, 2-Person Scramble</dd>
+                  <dd>
+                    36 Hole, 2-Person Scramble
+                    <small>The tournament is flighted.</small>
+                  </dd>
                 </div>
                 <div>
                   <dt className="tw-label">Dates</dt>
@@ -124,13 +118,6 @@ export default function TowniesOpenPage() {
                 <div>
                   <dt className="tw-label">Entry</dt>
                   <dd>${TEAM_ENTRY_DOLLARS} per two-person team</dd>
-                </div>
-                <div>
-                  <dt className="tw-label">Day 1 pairings</dt>
-                  <dd>
-                    Request a team to play with
-                    <small>Name them when you register and we&apos;ll do our best.</small>
-                  </dd>
                 </div>
               </dl>
             </div>

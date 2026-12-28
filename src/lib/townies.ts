@@ -40,6 +40,7 @@ export type RegistrationInput = {
   p1Shirt: ShirtSize;
   p2Name: string;
   p2Email: string;
+  p2Phone: string;
   p2Shirt: ShirtSize;
   pairing: string;
   donation: number;
@@ -53,6 +54,10 @@ function text(value: unknown, max: number): string {
 
 export function isEmail(value: string): boolean {
   return value.length <= 254 && EMAIL_RE.test(value);
+}
+
+function isPhone(value: string): boolean {
+  return value.replace(/\D/g, "").length >= 10;
 }
 
 function isShirt(value: string): value is ShirtSize {
@@ -73,16 +78,16 @@ export function parseRegistration(
   const p1Shirt = text(b.p1Shirt, 5);
   const p2Name = text(b.p2Name, 100);
   const p2Email = text(b.p2Email, 254);
+  const p2Phone = text(b.p2Phone, 40);
   const p2Shirt = text(b.p2Shirt, 5);
   const pairing = text(b.pairing, 200);
   const donation = Number(b.donation ?? 0);
 
   if (!p1Name || !p2Name) return { ok: false, error: "Enter both players' names." };
   if (!isEmail(p1Email)) return { ok: false, error: "Enter a valid email for player 1." };
-  if (p2Email && !isEmail(p2Email))
-    return { ok: false, error: "The teammate's email doesn't look right. Fix it or leave it blank." };
-  if (p1Phone.replace(/\D/g, "").length < 10)
-    return { ok: false, error: "Enter a mobile phone number with area code." };
+  if (!isEmail(p2Email)) return { ok: false, error: "Enter a valid email for player 2." };
+  if (!isPhone(p1Phone) || !isPhone(p2Phone))
+    return { ok: false, error: "Enter a mobile phone number with area code for both players." };
   if (!isShirt(p1Shirt) || !isShirt(p2Shirt))
     return { ok: false, error: "Choose a shirt size for both players." };
   if (!Number.isInteger(donation) || donation < 0 || donation > MAX_DONATION_DOLLARS)
@@ -93,7 +98,11 @@ export function parseRegistration(
 
   return {
     ok: true,
-    value: { p1Name, p1Email, p1Phone, p1Shirt, p2Name, p2Email, p2Shirt, pairing, donation },
+    value: {
+      p1Name, p1Email, p1Phone, p1Shirt,
+      p2Name, p2Email, p2Phone, p2Shirt,
+      pairing, donation,
+    },
   };
 }
 

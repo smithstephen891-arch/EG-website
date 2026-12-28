@@ -108,23 +108,30 @@ export default function RegisterForm() {
             </select>
           </div>
         </div>
-        <div className="field">
-          <label className="tw-label" htmlFor="p2-email">
-            Teammate&apos;s email <span className="opt">(optional)</span>
-          </label>
-          <input id="p2-email" name="p2Email" type="email" autoComplete="off" />
-          <p className="help">So tee times and updates reach both of you.</p>
+        <div className="field-row">
+          <div className="field">
+            <label className="tw-label" htmlFor="p2-email">Teammate&apos;s email</label>
+            <input id="p2-email" name="p2Email" type="email" autoComplete="off" required />
+          </div>
+          <div className="field">
+            <label className="tw-label" htmlFor="p2-phone">Teammate&apos;s mobile phone</label>
+            <input id="p2-phone" name="p2Phone" type="tel" autoComplete="off" maxLength={40} required />
+          </div>
         </div>
+        <p className="help">So tee times and updates reach both of you.</p>
       </fieldset>
 
       <fieldset>
-        <legend>Day 1 pairing</legend>
+        <legend>1st round pairing</legend>
         <div className="field">
           <label className="tw-label" htmlFor="pairing">
             Team you&apos;d like to play with <span className="opt">(optional)</span>
           </label>
           <input id="pairing" name="pairing" type="text" autoComplete="off" maxLength={200} placeholder="Their names" />
-          <p className="help">We&apos;ll do our best to put you in the same group on Saturday.</p>
+          <p className="help">
+            While we cannot guarantee it, we will try to put you with another team of
+            your choosing for the 1st round. 2nd round pairings will be based on flight.
+          </p>
         </div>
       </fieldset>
 
