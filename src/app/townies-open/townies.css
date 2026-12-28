@@ -1,0 +1,206 @@
+/* Townies Open. Everything here comes from the Townies brand kit (tokens,
+   type scale, components).
+
+   Every rule is scoped under .townies, the wrapper the townies-open layout
+   puts around the page. That matters because this page shares the site's root
+   layout with the Elizabeth's Gift pages: a stylesheet stays loaded when a
+   visitor follows a link from here to an EG page, and unscoped rules would
+   restyle it. The EG side's Tailwind base styles sit in a cascade layer, so
+   the plain rules here win over them without any help.
+
+   Layout: left-aligned bands of green, sunk green and bone, divided by
+   full-width 2px rules; one range-ball disc (the mascot) in the hero. */
+
+.townies {
+  color-scheme: light;
+  --townies-green: #3f503f; --back-nine: #263326; --range-ball: #dad65f; --butter: #e6e7b6;
+  --bone: #f5f2e6; --stamp-red: #a72620; --mailbox-gold: #c9a548;
+  /* --font-passion and --font-archivo are set on the wrapper by next/font in
+     the layout. The brand's label face, Archivo Expanded, is Archivo at its
+     widest setting, so label rules pair --font-label with font-stretch. */
+  --font-display: var(--font-passion), Impact, "Arial Narrow", sans-serif;
+  --font-label: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 24px;
+  --space-6: 32px; --space-7: 48px; --space-8: 64px; --space-9: 96px;
+  --radius-sm: 4px; --radius-md: 10px; --radius-lg: 24px; --radius-pill: 999px;
+  --header-h: 72px;
+}
+/* Themes from the brand kit: green is home ground, bone is for reading and forms. */
+.townies, .townies [data-theme="green"] {
+  --surface: #3f503f; --surface-raised: #485a48; --surface-sunk: #2f3d2f;
+  --ink: #e6e7b6; --ink-muted: #d0d4b0; --accent: #dad65f; --on-accent: #263326;
+  --edition: #dad65f; --line: #637563; --line-strong: #a9b8a3;
+  --stamp: #a72620; --stamp-plate: #f5f2e6; --focus: #dad65f;
+}
+.townies [data-theme="bone"] {
+  --surface: #f5f2e6; --surface-raised: #fcfaf2; --surface-sunk: #eae6d3;
+  --ink: #263326; --ink-muted: #55604f; --accent: #3f503f; --on-accent: #e6e7b6;
+  --edition: #263326; --line: #cfcab2; --line-strong: #7d8672;
+  --stamp: #a72620; --stamp-plate: #fcfaf2; --focus: #263326;
+}
+
+.townies *, .townies *::before, .townies *::after { box-sizing: border-box; }
+.townies { margin: 0; font-family: var(--font-sans); font-size: 16px; line-height: 1.55; background: var(--surface); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.townies img { display: block; max-width: 100%; height: auto; }
+.townies [hidden] { display: none !important; }
+.townies p, .townies h1, .townies h2, .townies h3, .townies ul, .townies dl, .townies dd, .townies fieldset, .townies legend { margin: 0; padding: 0; }
+.townies a { color: inherit; }
+.townies .strip a, .townies .site-footer .meta a { text-decoration: underline; text-underline-offset: 3px; }
+.townies :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* Type, from the kit's scale */
+.townies .tw-display { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .012em; line-height: .95; text-wrap: balance; }
+.townies .tw-display-lg { font-size: clamp(40px, 6vw, 64px); }
+.townies .tw-display-md { font-size: clamp(30px, 4vw, 40px); line-height: 1; }
+.townies .tw-label { font-family: var(--font-label); font-stretch: 125%; font-weight: 700; font-size: 12px; line-height: 1.3; letter-spacing: .14em; text-transform: uppercase; }
+.townies .tw-label-lg { font-family: var(--font-label); font-stretch: 125%; font-weight: 700; font-size: 16px; line-height: 1.3; letter-spacing: .04em; }
+.townies .tw-muted { color: var(--ink-muted); }
+.townies .lead { font-size: 18px; max-width: 34em; }
+.townies .tw-wordmark { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .012em; line-height: 1; white-space: nowrap; }
+.townies .tw-wordmark sup { display: inline-block; overflow: hidden; width: 1.212em; height: 1.212em; padding-top: .05em; border: .081em solid var(--edition); font-size: .42em; line-height: 1em; letter-spacing: 0; text-align: center; vertical-align: .267em; margin-left: .143em; color: var(--edition); position: relative; top: 0; }
+
+/* Buttons */
+.townies .tw-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: 48px; padding: 0 var(--space-5); font-family: var(--font-label); font-stretch: 125%; font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; white-space: nowrap; color: var(--ink); background: none; border: 2px solid var(--line-strong); border-radius: var(--radius-md); cursor: pointer; }
+.townies .tw-btn:hover { border-color: var(--ink); }
+.townies .tw-btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.townies .tw-btn-primary:hover { border-color: var(--on-accent); }
+
+/* Stamp and plate */
+.townies .tw-stamp { display: inline-block; font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1; letter-spacing: .04em; text-transform: uppercase; color: var(--stamp); background: var(--stamp-plate); border: 4px solid var(--stamp); border-radius: var(--radius-md); padding: 8px 14px 5px; transform: rotate(-5deg); }
+
+/* Bands */
+.townies .band { background: var(--surface); color: var(--ink); border-top: 2px solid var(--line-strong); padding: clamp(48px, 8vw, 96px) 0; }
+.townies .band-sunk { background: var(--surface-sunk); }
+.townies .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+.townies .stack { display: flex; flex-direction: column; gap: var(--space-4); }
+.townies .section-head { display: flex; flex-direction: column; gap: var(--space-3); margin-bottom: var(--space-7); }
+.townies .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
+.townies .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+/* Header */
+.townies .site-header { position: sticky; top: 0; z-index: 10; background: var(--surface); border-bottom: 2px solid var(--line); }
+.townies .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); height: var(--header-h); }
+.townies .site-header .logo { flex: none; margin-left: -8px; }
+.townies .site-header .logo img { height: 36px; width: auto; max-width: none; }
+.townies .site-header nav { display: flex; align-items: center; gap: var(--space-5); }
+.townies .site-header nav a.tw-label { text-decoration: none; padding: var(--space-2) 0; }
+.townies .site-header nav a.tw-label:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.townies .site-header .tw-btn { height: 40px; padding: 0 var(--space-4); }
+
+/* Hero */
+.townies .hero { padding: clamp(32px, 5vw, 56px) 0 clamp(40px, 6vw, 72px); }
+.townies .hero .wrap { display: flex; flex-direction: column; gap: var(--space-4); }
+.townies .hero h1 { font-size: clamp(40px, 12.2vw, 144px); line-height: .92; }
+.townies .hero-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(32px, 6vw, 80px); align-items: center; margin-top: var(--space-5); }
+.townies .hero-copy { display: flex; flex-direction: column; gap: var(--space-5); }
+.townies .tw-event { display: flex; align-items: stretch; gap: var(--space-5); }
+.townies .tw-event-date { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-1); min-width: 132px; padding: var(--space-4); background: var(--accent); color: var(--on-accent); border-radius: var(--radius-md); }
+.townies .tw-event-date .tw-display { font-size: 64px; }
+.townies .tw-event-body { display: flex; flex-direction: column; justify-content: center; gap: var(--space-2); }
+.townies .disc { position: relative; width: clamp(220px, 28vw, 340px); aspect-ratio: 1; border-radius: var(--radius-pill); background: var(--range-ball); }
+/* The mascot art is a tall image with the drawing in its middle 40%, so it is
+   set wider than the disc and clipped to it. The ink filter is defined in the
+   layout. */
+.townies .disc-art { position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius-pill); }
+.townies .disc-art img { position: absolute; left: 50%; top: 50%; width: 165%; max-width: none; height: auto; transform: translate(-50%, -50%); filter: url(#townies-ink); }
+.townies .disc .tw-stamp { position: absolute; top: 4%; right: -6%; transform: rotate(5deg); }
+
+/* Strip under the hero */
+.townies .strip { background: var(--surface); color: var(--ink); padding: var(--space-4) 0; }
+.townies .strip .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-5); }
+
+/* Fact rows, set like a scorecard */
+.townies .facts { border-top: 2px solid var(--line-strong); }
+.townies .facts > div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: var(--space-4); padding: var(--space-4) 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.townies .facts dt { color: var(--ink-muted); }
+.townies .facts dd { font-family: var(--font-label); font-stretch: 125%; font-weight: 700; font-size: 16px; letter-spacing: .04em; line-height: 1.35; }
+.townies .facts dd small { display: block; font-family: var(--font-sans); font-stretch: 100%; font-weight: 400; font-size: 14px; letter-spacing: 0; color: var(--ink-muted); margin-top: 2px; }
+.townies .days { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-7); }
+
+/* Cards */
+.townies .tw-card { background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
+.townies .tw-price ul { list-style: none; font-size: 14px; line-height: 1.5; }
+.townies .tw-price li { padding: var(--space-2) 0; border-top: 1px solid var(--line); }
+.townies .tw-price li:first-child { border-top: 2px solid var(--line-strong); }
+.townies .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+
+/* Details that have not been announced yet */
+.townies .soon { border: 2px dashed var(--line-strong); border-radius: var(--radius-md); padding: var(--space-4) var(--space-5); display: flex; flex-direction: column; gap: var(--space-1); font-size: 14px; color: var(--ink-muted); }
+.townies .soon .tw-label { color: var(--ink); }
+
+/* Forms */
+.townies form { display: flex; flex-direction: column; gap: var(--space-6); }
+.townies fieldset { border: 0; display: flex; flex-direction: column; gap: var(--space-4); min-width: 0; }
+.townies legend { font-family: var(--font-display); font-weight: 700; font-size: 28px; line-height: 1.05; text-transform: uppercase; letter-spacing: .012em; padding-bottom: var(--space-3); border-bottom: 2px solid var(--line-strong); width: 100%; margin-bottom: var(--space-4); }
+.townies .field-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.townies .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.townies .field label, .townies .field .tw-label { color: var(--ink); }
+.townies .field .opt { color: var(--ink-muted); letter-spacing: .08em; }
+.townies .field input, .townies .field select { width: 100%; height: 48px; padding: 0 var(--space-3); font: inherit; color: var(--ink); background: var(--surface-raised); border: 2px solid var(--line-strong); border-radius: var(--radius-sm); }
+.townies .field input::placeholder { color: var(--ink-muted); opacity: .8; }
+.townies .field .help { font-size: 14px; color: var(--ink-muted); }
+.townies .field input:user-invalid, .townies .field select:user-invalid { border-color: var(--stamp-red); }
+.townies .help { font-size: 14px; color: var(--ink-muted); }
+.townies .tw-btn[disabled] { opacity: .45; cursor: not-allowed; }
+.townies .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.townies .th { font-size: .5em; line-height: 0; vertical-align: .62em; position: relative; top: 0; }
+.townies .eyebrow-sm { font-size: 10px; letter-spacing: .16em; }
+.townies .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.townies .chips label { position: relative; display: inline-flex; align-items: center; justify-content: center; height: 48px; min-width: 76px; padding: 0 var(--space-4); border: 2px solid var(--line-strong); border-radius: var(--radius-md); font-family: var(--font-label); font-stretch: 125%; font-weight: 700; font-size: 14px; letter-spacing: .04em; cursor: pointer; }
+.townies .chips input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.townies .chips label:has(input:checked) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.townies .chips label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+.townies .summary { border-top: 2px solid var(--line-strong); }
+.townies .summary > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.townies .summary .total { border-bottom: 0; }
+.townies .summary .total dd { font-family: var(--font-display); font-weight: 700; font-size: 40px; line-height: 1; }
+.townies .notice { border: 2px solid var(--line-strong); border-radius: var(--radius-md); background: var(--surface-sunk); padding: var(--space-4) var(--space-5); font-size: 14px; }
+.townies .notice-error { border-color: var(--stamp-red); }
+.townies .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+.townies .form-foot p { font-size: 14px; color: var(--ink-muted); flex: 1 1 16em; }
+.townies .sticky-card { position: sticky; top: calc(var(--header-h) + 24px); }
+
+/* Mailbox */
+.townies .mailbox { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: center; }
+.townies .mailbox img { width: clamp(140px, 20vw, 220px); }
+
+/* Partner lockup */
+.townies .tw-partner { display: flex; align-items: center; gap: var(--space-4); }
+.townies .tw-partner > * { flex: none; }
+.townies .tw-partner-rule { align-self: stretch; width: 2px; background: var(--line-strong); }
+.townies .tw-partner-name { font-family: var(--font-label); font-stretch: 125%; font-weight: 600; font-size: 18px; line-height: 1.2; letter-spacing: .02em; margin-top: 2px; white-space: nowrap; }
+.townies .tw-partner .wm { font-size: 30px; }
+
+/* Footer */
+.townies .site-footer { background: var(--surface-sunk); color: var(--ink); border-top: 2px solid var(--line-strong); padding: var(--space-7) 0; }
+.townies .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-6); }
+.townies .site-footer .logo img { width: 240px; margin-left: -10px; }
+.townies .site-footer .meta { display: flex; flex-direction: column; gap: var(--space-2); }
+
+@media (max-width: 860px) {
+  .townies .site-header nav a.tw-label { display: none; }
+  .townies .split, .townies .hero-row, .townies .days, .townies .card-grid { grid-template-columns: minmax(0, 1fr); }
+  .townies .sticky-card { position: static; }
+  .townies .disc { order: -1; width: clamp(180px, 50vw, 260px); }
+  .townies .disc .tw-stamp { font-size: 24px; border-width: 3px; padding: 6px 12px 4px; }
+  .townies .site-header .logo img { height: 28px; }
+}
+@media (max-width: 520px) {
+  .townies .field-row { grid-template-columns: minmax(0, 1fr); }
+  .townies .tw-event { flex-direction: column; align-items: flex-start; }
+  .townies .tw-event-date { flex-direction: row; align-items: baseline; gap: var(--space-3); min-width: 0; }
+  .townies .tw-event-date .tw-display { font-size: 44px; }
+  .townies .facts > div { grid-template-columns: minmax(0, 1fr); gap: var(--space-1); }
+  .townies .mailbox { grid-template-columns: minmax(0, 1fr); }
+  .townies .tw-partner { flex-wrap: wrap; }
+}
+
+/* Confirmation page */
+.townies .confirm { min-height: 60vh; display: flex; align-items: center; }
+.townies .confirm .stack { gap: var(--space-5); max-width: 40em; }
+
+/* Outside the wrapper: the page's own ground behind it, and room for the
+   sticky header when a section link scrolls into view. */
+body:has(.townies) { background: #3f503f; }
+html:has(.townies) { scroll-padding-top: 88px; }

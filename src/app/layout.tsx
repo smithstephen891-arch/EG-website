@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import NewsletterPopup from "@/components/NewsletterPopup";
+import SiteChrome from "@/components/SiteChrome";
 import { DonationProvider } from "@/context/DonationContext";
 import { OG_IMAGES } from "@/lib/og";
 import { Analytics } from "@vercel/analytics/next";
@@ -57,10 +58,9 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth motion-reduce:scroll-auto">
       <body className={`${inter.variable} ${corben.variable} antialiased`}>
         <DonationProvider>
-          <Header />
-          <main className="pt-20">{children}</main>
-          <Footer />
-          <NewsletterPopup />
+          <SiteChrome header={<Header />} footer={<Footer />} popup={<NewsletterPopup />}>
+            {children}
+          </SiteChrome>
           <Analytics />
         </DonationProvider>
       </body>
